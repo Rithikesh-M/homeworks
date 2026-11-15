@@ -60,16 +60,19 @@ def main():
     if data_2016.empty:
         raise ValueError("There are no complete bicycle counts for 2016.")
 
-    hourly_counts = data_2016.groupby("Hour")["Total"].mean().reindex(range(24))
-    busiest_hour = int(hourly_counts.idxmax())
+    # Plot the total counts at each hour across 2016 (part 6).
+    hourly_counts = data_2016.groupby("Hour")["Total"].sum().reindex(range(24))
+    # Use averages separately to find the busiest hour on average (part 7).
+    hourly_averages = data_2016.groupby("Hour")["Total"].mean()
+    busiest_hour = int(hourly_averages.idxmax())
     # Busiest hour: 17:00-18:00 (5-6 p.m.), averaging 399.03 bicycles.
     print(f"Busiest hour: {busiest_hour:02d}:00-{busiest_hour + 1:02d}:00")
-    print(f"Average count at that hour: {hourly_counts.loc[busiest_hour]:.2f}")
+    print(f"Average count at that hour: {hourly_averages.loc[busiest_hour]:.2f}")
 
     ax = hourly_counts.plot(marker="o", figsize=(9, 5))
-    ax.set_title("Fremont Bridge bicycle counts by hour, 2016")
+    ax.set_title("Fremont Bridge total bicycle counts by hour, 2016")
     ax.set_xlabel("Hour of day (0-23)")
-    ax.set_ylabel("Average daily bicycle count (East + West)")
+    ax.set_ylabel("Total bicycle count across 2016 (East + West)")
     ax.set_xticks(range(24))
     ax.grid(axis="y", alpha=0.3)
     ax.figure.tight_layout()

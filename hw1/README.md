@@ -21,11 +21,13 @@ bicycles crossed during those hours. This avoids treating missing readings
 as measurements, although missing observations can still affect how
 representative the averages are.
 
-The remaining records are grouped by hour. Each plotted value is the mean
-East + West count for that hour across the days with complete readings.
-For example, the point at 8 describes the average count from 8 to 9 a.m.
-Using `idxmax()` on these averages gives the busiest hour without estimating
-it from the graph. The plot is saved as `counts_by_hour.png` in this folder.
+The remaining records are grouped by hour. Each plotted value is the sum
+of East + West counts for that hour across the days with complete readings
+in 2016. For example, the point at 8 adds up all the counts from 8 to 9 a.m.
+The plot is saved as `counts_by_hour.png` in this folder.
+
+For the busiest hour on average, the script separately calculates the mean
+count for each hour and uses `idxmax()` to find the largest average.
 
 ## Running the analysis
 
@@ -55,7 +57,7 @@ year, with no duplicate rows or timestamps. There is
 are absent. After excluding that incomplete row, 8,783 records remain.
 The busiest hour is **17:00-18:00 (5-6 p.m.)**, averaging **399.03 bicycles**.
 
-![Average bicycle counts by hour in 2016](counts_by_hour.png)
+![Total bicycle counts by hour in 2016](counts_by_hour.png)
 
 The script was run on the Seattle export. A small separate test dataset also
 checked year filtering, missing counts, hourly averages, and plot creation.
